@@ -103,7 +103,7 @@ const nav = () => `<header class="site"><div class="wrap bar">
 
 const foot = () => `<footer class="site"><div class="wrap cols">
 <div><img src="/img/logo-k.jpg" alt="Knightlight Books" width="64" height="64" class="round"><p>${esc(S.tagline)}</p></div>
-<div><b>Books</b><a href="/books/">All books</a>${genres.map(g => `<a href="/genres/${g.slug}/">${esc(g.name)}</a>`).join('')}<a href="/free-stories/">Free short stories</a></div>
+<div><b>Books</b><a href="/books/">All books</a>${genres.map(g => `<a href="/genres/${g.slug}/">${esc(g.name)}</a>`).join('')}<a href="/free-stories/">Free short stories</a><a href="/colouring/">Free colouring pages</a></div>
 <div><b>Help</b><a href="/about/">About us</a><a href="/faq/">FAQs</a><a href="/contact/">Contact</a><a href="/legal/">Legal</a></div>
 <div><b>Follow</b>${S.links.instagram ? `<a href="${esc(S.links.instagram)}" rel="noopener">Instagram</a>` : ''}${Object.entries(IG).map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${esc(n.replace('Knightlight ', ''))} on Instagram</a>`).join('')}${S.links.linktree ? `<a href="${esc(S.links.linktree)}" rel="noopener">Linktree</a>` : ''}</div>
 <div><b>Also on</b>${S.links.payhip ? `<a href="${esc(S.links.payhip)}" rel="noopener">Payhip store</a>` : ''}${S.links.kobo ? `<a href="${esc(S.links.kobo)}" rel="noopener">Kobo</a>` : ''}${S.links.google_play ? `<a href="${esc(S.links.google_play)}" rel="noopener">Google Play Books</a>` : ''}${S.links.amazon ? `<a href="${esc(S.links.amazon)}" rel="noopener">Amazon</a>` : ''}${S.links.hkforge ? `<a href="${esc(S.links.hkforge)}" rel="noopener">HK Forge (3D prints)</a>` : ''}</div>
@@ -254,6 +254,21 @@ emit('/free-stories/', { title: 'Free short stories · Knightlight Books', desc:
 <section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Free short stories']])}<p class="eyebrow">Free short stories</p><h1>Step into our worlds, free</h1><p class="lead">Prequel stories set in our series, sent straight to your inbox. New ones are added as they're released.</p></div></section>
 <section class="wrap sec"><div class="stories">${stories.map(storyCard).join('')}</div></section>
 <section class="band" id="get"><div class="wrap narrow center">${signup({ heading: 'Get new free stories as they\'re released', text: 'We\'ll email you each new free short story the day it comes out.', genre: 'free-stories' })}</div></section>` });
+
+// FREE COLOURING PAGES (Knightlight Kids)
+{ const CP = [['01-pips-autumn-walk', "Pip's Autumn Walk", 'pip'], ['02-pips-sports-day', "Pip's Sports Day", 'pip'], ['03-pips-cooking-class', "Pip's Cooking Class", 'pip'],
+  ['04-bo-and-mo-the-meerkat', 'Bo and Mo the Meerkat', 'bo'], ['05-bos-big-trumpet', "Bo's Big Trumpet", 'bo'], ['06-bos-splash-day', "Bo's Splash Day", 'bo'],
+  ['07-biscuit-cant-sleep', "Biscuit Can't Sleep", 'biscuit'], ['08-biscuits-yarn-ball', "Biscuit's Yarn Ball", 'biscuit'], ['09-biscuit-moves-house', 'Biscuit Moves House', 'biscuit'],
+  ['10-rosie-grows-a-carrot', 'Rosie Grows a Carrot', 'rosie'], ['11-rosies-rainy-day', "Rosie's Rainy Day", 'rosie'], ['12-rosie-and-bun-bun', 'Rosie and Bun-Bun', 'rosie']];
+  const SETS = [['pip', 'Pip and Friends', 'Pip'], ['bo', 'Bo the Elephant', 'Bo'], ['biscuit', 'Biscuit the Kitten', 'Biscuit'], ['rosie', 'Rosie Rabbit', 'Rosie']];
+  const dl = (f, label, cls = 'btn-o') => `<a class="${cls}" href="/downloads/colouring/${f}" download data-buy="colouring:${f}">${label}</a>`;
+  emit('/colouring/', { title: 'Free colouring pages for kids · Knightlight Kids', desc: 'Free printable colouring pages for ages 3 to 6 with Pip the hedgehog, Bo the elephant, Biscuit the kitten and Rosie Rabbit. Print at home, school or nursery.', image: '/img/colouring/00-cover.jpg', body: `
+<section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Free colouring pages']])}<p class="eyebrow">Knightlight Kids · Free to print</p><h1>Free colouring pages</h1><p class="lead">Twelve printable pages starring Pip the hedgehog, Bo the elephant, Biscuit the kitten and Rosie Rabbit from our picture books. Big, bold outlines for ages 3 to 6. Print as many as you like at home, school or nursery.</p>
+<div class="btns">${dl('Knightlight-Kids-Colouring-Book-12-pages.pdf', 'Download all 12 pages (PDF)', 'btn btn-lg')}</div></div></section>
+${SETS.map(([k, name, short]) => `<section class="wrap sec"><div class="sec-head"><h2>${esc(name)}</h2>${dl(`Knightlight-Kids-Colouring-${short}.pdf`, `Download the ${esc(short)} pages (PDF)`)}</div>
+<div class="cgrid">${CP.filter(p => p[2] === k).map(([f, t]) => `<figure class="cpage"><a href="/img/colouring/${f}.jpg" target="_blank" rel="noopener"><img src="/img/colouring/${f}.jpg" alt="${esc(t)} colouring page" loading="lazy" width="600" height="849"></a><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`).join('')}
+<section class="wrap narrow sec prose"><h2>Printing tips</h2><p>The pages are A4 and also print fine on US Letter. Choose "fit to page" if your printer trims the edges. Thick card or 120gsm paper works best with felt tips and paint.</p><p>These pages are free for personal, school and nursery use. Please don't sell them or upload them elsewhere – link to this page instead so others can find them.</p></section>
+<section class="band" id="get"><div class="wrap narrow center">${signup({ heading: 'Get new colouring pages first', text: 'We add new pages for each picture book and the seasons, such as Christmas and Easter. We\'ll email you when they\'re ready – no spam.', genre: 'kids-colouring' })}</div></section>` }); }
 
 // FREE STORY DOWNLOAD PAGES (Kit's confirmation email sends new readers here)
 for (const s of stories.filter(s => s.files && s.download_page)) { const ser = seriesBy[s.series]; const nb = books.find(b => b.slug === s.next_book);
