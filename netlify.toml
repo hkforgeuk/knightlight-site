@@ -17,3 +17,28 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Free downloads are only reachable from the links in sign-up confirmation emails.
+# The hidden paths serve the files; the old public /downloads/ paths now return 404.
+[[redirects]]
+  from = "/dl/684815d596/*"
+  to = "/downloads/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/dl/ffa10b3d8c/*"
+  to = "/downloads/colouring/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/downloads/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/dl/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
