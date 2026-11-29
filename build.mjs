@@ -119,7 +119,7 @@ const page = ({ url, title, desc = S.intro, body, adult = false, image = '/img/l
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${S.launched ? `<link rel="canonical" href="${canon}">` : '<meta name="robots" content="noindex,nofollow">'}
 <meta property="og:type" content="${type}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${S.url.replace(/\/$/, '')}${image}"><meta property="og:site_name" content="Knightlight Books">
-<meta name="theme-color" content="#111013"><link rel="icon" href="/img/icon-k-400.jpg">
+<meta name="theme-color" content="#111013"><meta name="p:domain_verify" content="332aab8ab75b0da4b0c7ea03447a6854"/><link rel="icon" href="/img/icon-k-400.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css"></head>
