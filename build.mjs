@@ -41,6 +41,8 @@ const isAdult = b => { const s = bookSeries(b); return !!(b.adult || (s && subOf
 const seriesBooks = s => books.filter(b => b.series === s.slug).sort((a, b) => (a.number || 0) - (b.number || 0));
 const STATUS = { available: 'Out now', coming_soon: 'Coming soon', in_progress: 'In progress', planned: 'Planned' };
 const ord = n => ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] || n;
+const LOGO = g => `/img/logos/${g.slug}.jpg`;
+const glogo = g => `<img class="glogo" src="${LOGO(g)}" alt="${esc(g.imprint)} logo" width="640" height="420">`;
 const IG = Object.fromEntries(genres.filter(g => g.instagram).map(g => [g.imprint, g.instagram]));
 
 // ---------- building blocks ----------
@@ -178,7 +180,7 @@ emit('/books/', { title: 'All books · Knightlight Books', desc: 'Every Knightli
 
 // GENRES INDEX
 emit('/genres/', { title: 'Genres · Knightlight Books', body: `<section class="wrap sec">${crumbs([['Home', '/'], ['Genres']])}<h1>Genres</h1><div class="tiles">
-${genres.map(g => `<a class="tile" href="/genres/${g.slug}/"><span class="tile-name">${esc(g.name)}</span><span class="muted small">${esc(g.description)}</span><span class="gold small">${esc(g.imprint)}</span></a>`).join('')}</div></section>` });
+${genres.map(g => `<a class="tile" href="/genres/${g.slug}/"><img class="tile-logo" src="${LOGO(g)}" alt="${esc(g.imprint)} logo" loading="lazy" width="640" height="420"><span class="tile-name">${esc(g.name)}</span><span class="muted small">${esc(g.description)}</span><span class="gold small">${esc(g.imprint)}</span></a>`).join('')}</div></section>` });
 
 const seriesCard = s => { const sb = seriesBooks(s); const live = sb.filter(b => b.status === 'available').length;
   return `<a class="scard" href="/series/${s.slug}/"><span class="scovers">${sb.filter(b => b.cover_front).slice(0, 4).map(b => `<img src="${esc(b.cover_front)}" alt="" loading="lazy">`).join('') || `<span class="typecover"><b>${esc(s.title)}</b></span>`}</span>
@@ -196,14 +198,14 @@ for (const g of genres) {
     return `<section id="${sub.slug}" class="subsec">${head}${ss.length ? ss.map(seriesCard).join('') : `<div class="empty"><span class="muted">New titles are on the way.</span><a class="btn-o" href="#reading-list">Notify me</a></div>`}</section>`;
   }).join('');
   emit(`/genres/${g.slug}/`, { title: `${g.name} · Knightlight Books`, desc: g.description, body: `
-<section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Genres', '/genres/'], [g.name]])}<p class="eyebrow">${esc(g.imprint)}</p><h1>${esc(g.tagline)}</h1><p class="lead">${esc(g.description)}</p></div></section>
+<section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Genres', '/genres/'], [g.name]])}<div class="ghero-in"><div><p class="eyebrow">${esc(g.imprint)}</p><h1>${esc(g.tagline)}</h1><p class="lead">${esc(g.description)}</p></div>${glogo(g)}</div></div></section>
 <div class="wrap withside">${sidebar(g)}<div class="mainc">${g.subgenres.length > 1 ? `<div class="chips">${g.subgenres.map(s => `<a class="chip" href="#${s.slug}">${esc(s.name)}</a>`).join('')}</div>` : ''}
 ${subsec || `<div class="empty"><span class="muted">Our first ${esc(g.name.toLowerCase())} titles are on the way.</span></div>`}
 <div class="band-in" id="reading-list">${signup({ heading: `Hear about new ${g.name} first`, text: '', genre: g.slug })}</div></div></div>` });
   for (const sub of g.subgenres) {
     const ss = gs.filter(s => s.subgenre === sub.slug);
     emit(`/genres/${g.slug}/${sub.slug}/`, { adult: !!sub.adult, title: `${sub.name} · ${g.name} · Knightlight Books`, desc: sub.description, body: `
-<section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Genres', '/genres/'], [g.name, `/genres/${g.slug}/`], [sub.name]])}<p class="eyebrow">${esc(g.imprint)}</p><h1>${esc(sub.name)}${sub.adult ? ' <span class="badge">18+</span>' : ''}</h1><p class="lead">${esc(sub.description)}</p></div></section>
+<section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Genres', '/genres/'], [g.name, `/genres/${g.slug}/`], [sub.name]])}<div class="ghero-in"><div><p class="eyebrow">${esc(g.imprint)}</p><h1>${esc(sub.name)}${sub.adult ? ' <span class="badge">18+</span>' : ''}</h1><p class="lead">${esc(sub.description)}</p></div>${glogo(g)}</div></div></section>
 <div class="wrap withside">${sidebar(g, sub.slug)}<div class="mainc">${ss.length ? ss.map(s => `<section class="subsec"><h2><a href="/series/${s.slug}/">${esc(s.title)}</a></h2><p class="muted">${esc(s.description)}</p><div class="shelf">${seriesBooks(s).map(b => bookCard(b)).join('')}</div></section>`).join('') : `<div class="empty"><span class="muted">New titles are on the way.</span></div>`}
 <div class="band-in" id="reading-list">${signup({ heading: `Hear about new ${sub.name} first`, text: '', genre: g.slug })}</div></div></div>` });
   }
@@ -228,7 +230,7 @@ ${crumbs([['Home', '/'], [g?.name || 'Genres', `/genres/${s.genre}/`], [sub?.nam
 for (const b of books) {
   const s = bookSeries(b); const g = bookGenre(b); const sub = s && subOf(s.genre, s.subgenre); const sb = s ? seriesBooks(s) : [];
   const i = sb.findIndex(x => x.slug === b.slug); const prev = sb[i - 1], next = sb[i + 1];
-  const details = [['Series', s ? `${s.title} #${b.number}` : ''], ['Genre', sub?.name || g?.name], ['Format', b.format], ['Length', b.pages ? b.pages + ' pages' : ''], ['Ages', b.age], ['Language', b.language], ['Publisher', 'Knightlight Books' + (b.published ? ', ' + b.published : '')]].filter(x => x[1]);
+  const details = [['Series', s ? `${s.title} #${b.number}` : ''], ['Genre', sub?.name || g?.name], ['Format', b.format], ['Length', b.pages ? b.pages + ' pages' : ''], ['Ages', b.age], ['Language', b.language], ['Publisher', (g?.imprint ? g.imprint + ' (Knightlight Books)' : 'Knightlight Books') + (b.published ? ', ' + b.published : '')]].filter(x => x[1]);
   emit(`/books/${b.slug}/`, { adult: isAdult(b), type: 'book', title: `${b.title} by ${b.author} · Knightlight Books`, desc: b.tagline || (b.blurb || s?.description || '').split('\n')[0], image: b.cover_front || '/img/logo-main.jpg', body: `
 <div class="wrap">${crumbs([['Home', '/'], [g?.name || '', g ? `/genres/${g.slug}/` : ''], [s?.title || '', s ? `/series/${s.slug}/` : ''], [b.title]].filter(x => x[0]))}</div>
 <section class="wrap book">
@@ -236,7 +238,7 @@ for (const b of books) {
 ${b.cover_back ? `<div class="thumbs"><button class="on" data-src="${esc(b.cover_front)}" data-alt="${esc(b.title)} front cover"><img src="${esc(b.cover_front)}" alt="">Front</button><button data-src="${esc(b.cover_back)}" data-alt="${esc(b.title)} back cover"><img src="${esc(b.cover_back)}" alt="">Back</button></div>` : ''}` : `<div class="stage">${coverImg(b, 'typecover big')}</div>`}
 ${b.sample_url ? `<a class="btn-o" href="${esc(b.sample_url)}" rel="noopener">Read a free sample</a>` : ''}</div>
 <div class="bmain">${s ? `<a class="eyebrow" href="/series/${s.slug}/">${esc(s.title)} · Book ${ord(b.number)}</a>` : ''}
-<h1>${esc(b.title)}</h1><p class="byline">by <span class="gold">${esc(b.author)}</span></p>
+<h1>${esc(b.title)}</h1><p class="byline">by <span class="gold">${esc(b.author)}</span></p>${g ? `<a class="imprint" href="/genres/${g.slug}/"><img src="${LOGO(g)}" alt="${esc(g.imprint)} logo" loading="lazy" width="640" height="420"><span>Published by <b>${esc(g.imprint)}</b><br><span class="muted small">an imprint of Knightlight Books</span></span></a>` : ''}
 ${buyBox(b)}
 ${b.tagline ? `<p class="tagline">${esc(b.tagline)}</p>` : ''}
 ${b.blurb ? `<h2 class="h3">About the book</h2><div class="prose">${md(b.blurb)}</div>` : (s ? `<h2 class="h3">About the series</h2><p class="muted">${esc(s.description)}</p>` : '')}
