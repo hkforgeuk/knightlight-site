@@ -5,5 +5,11 @@
   "hook": "Montana, the winter of 1996: the night Ruben Ortega first came to the Whitaker Ranch. Comes with The Whitaker Ranch Ledger.",
   "signup_url": "https://knightlight-books.kit.com/8872afca49",
   "cover": "/img/covers/the-hired-man-front.webp",
-  "order": 2
+  "order": 2,
+  "download_page": "/free-stories/the-hired-man/",
+  "files": {
+    "epub": "/downloads/the-hired-man.epub",
+    "pdf": "/downloads/the-hired-man.pdf"
+  },
+  "next_book": "where-the-river-runs"
 }

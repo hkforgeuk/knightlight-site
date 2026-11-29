@@ -5,5 +5,11 @@
   "hook": "The night Jodrell Bank heard eleven seconds of something it shouldn't have. Comes with The Meridian Crew File.",
   "signup_url": "https://knightlight-books.kit.com/b7025dabbd",
   "cover": "/img/covers/interference-front.webp",
-  "order": 1
+  "order": 1,
+  "download_page": "/free-stories/interference/",
+  "files": {
+    "epub": "/downloads/interference.epub",
+    "pdf": "/downloads/interference.pdf"
+  },
+  "next_book": "rounding-error"
 }
