@@ -60,7 +60,7 @@ const bookCard = (b, opts = {}) => {
 <span class="lc-status s-${b.status}">${b.status === 'available' && b.price && !b.kdp ? money(b.price) : (b.kdp && b.status === 'available' ? 'On Amazon' : STATUS[b.status] || '')}</span></a>`;
 };
 
-const signup = ({ heading = 'Join the Knightlight reading list', text = 'New releases, free short stories and launch-day offers. Pick the genres you love, nothing else.', book = null, genre = null, compact = false } = {}) => {
+const signup = ({ heading = 'Join the Knightlight reading list', text = 'New releases, free short stories and launch-day offers. Pick the genres you love, nothing else.', book = null, genre = null, compact = false, ok = 'Thanks! Check your inbox and tap the button in our email to confirm.' } = {}) => {
   const id = 'f' + Math.random().toString(36).slice(2, 8);
   const boxes = (book || genre) ? '' : `<fieldset class="genres"><legend>I'm interested in</legend>${genres.filter(g => g.slug).map(g => `<label><input type="checkbox" name="genres" value="${g.slug}"> ${esc(g.name)}</label>`).join('')}</fieldset>`;
   return `<form class="signup${compact ? ' compact' : ''}" name="reading-list" method="POST" data-netlify="true" netlify-honeypot="company" action="/thanks/">
@@ -69,7 +69,7 @@ const signup = ({ heading = 'Join the Knightlight reading list', text = 'New rel
 <p class="hp"><label>Leave blank <input name="company"></label></p>
 ${heading ? `<h3>${esc(heading)}</h3>` : ''}${text ? `<p class="muted">${esc(text)}</p>` : ''}${boxes}
 <div class="row"><label for="${id}" class="sr">Email address</label><input id="${id}" type="email" name="email" required placeholder="Your email address" autocomplete="email"><button class="btn" type="submit">${book ? 'Notify me' : 'Subscribe'}</button></div>
-<p class="ok" hidden>Thank you. You're on the list.</p></form>`;
+<p class="ok" hidden>${esc(ok)}</p></form>`;
 };
 
 const buyBox = b => {
@@ -255,20 +255,30 @@ emit('/free-stories/', { title: 'Free short stories · Knightlight Books', desc:
 <section class="wrap sec"><div class="stories">${stories.map(storyCard).join('')}</div></section>
 <section class="band" id="get"><div class="wrap narrow center">${signup({ heading: 'Get new free stories as they\'re released', text: 'We\'ll email you each new free short story the day it comes out.', genre: 'free-stories' })}</div></section>` });
 
-// FREE COLOURING PAGES (Knightlight Kids)
+// FREE COLOURING PAGES (Knightlight Kids). Previews are public; the PDFs go to people who join the Kids list.
+// Kit's "Kids: Colouring pages" form sends them, once confirmed, to the hidden page below.
 { const CP = [['01-pips-autumn-walk', "Pip's Autumn Walk", 'pip'], ['02-pips-sports-day', "Pip's Sports Day", 'pip'], ['03-pips-cooking-class', "Pip's Cooking Class", 'pip'],
   ['04-bo-and-mo-the-meerkat', 'Bo and Mo the Meerkat', 'bo'], ['05-bos-big-trumpet', "Bo's Big Trumpet", 'bo'], ['06-bos-splash-day', "Bo's Splash Day", 'bo'],
   ['07-biscuit-cant-sleep', "Biscuit Can't Sleep", 'biscuit'], ['08-biscuits-yarn-ball', "Biscuit's Yarn Ball", 'biscuit'], ['09-biscuit-moves-house', 'Biscuit Moves House', 'biscuit'],
   ['10-rosie-grows-a-carrot', 'Rosie Grows a Carrot', 'rosie'], ['11-rosies-rainy-day', "Rosie's Rainy Day", 'rosie'], ['12-rosie-and-bun-bun', 'Rosie and Bun-Bun', 'rosie']];
   const SETS = [['pip', 'Pip and Friends', 'Pip'], ['bo', 'Bo the Elephant', 'Bo'], ['biscuit', 'Biscuit the Kitten', 'Biscuit'], ['rosie', 'Rosie Rabbit', 'Rosie']];
-  const dl = (f, label, cls = 'btn-o') => `<a class="${cls}" href="/downloads/colouring/${f}" download data-buy="colouring:${f}">${label}</a>`;
+  const COL_DL = '/dl/ffa10b3d8c/';
+  const dl = (f, label, cls = 'btn-o') => `<a class="${cls}" href="${COL_DL}${f}" download data-buy="colouring:${f}">${label}</a>`;
+  const getForm = signup({ heading: 'Get all 12 pages free', text: 'Pop your email in and we\'ll send you the printable PDFs straight away, plus new pages as we add them (Christmas and Easter are next). No spam, unsubscribe any time.', genre: 'kids-colouring' });
+  const gallery = SETS.map(([k, name]) => `<section class="wrap sec"><div class="sec-head"><h2>${esc(name)}</h2><a class="btn-o" href="#get">Get the ${esc(name.split(' ')[0])} pages</a></div>
+<div class="cgrid">${CP.filter(p => p[2] === k).map(([f, t]) => `<figure class="cpage"><img src="/img/colouring/${f}.jpg" alt="${esc(t)} colouring page preview" loading="lazy" width="600" height="849"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`).join('');
   emit('/colouring/', { title: 'Free colouring pages for kids · Knightlight Kids', desc: 'Free printable colouring pages for ages 3 to 6 with Pip the hedgehog, Bo the elephant, Biscuit the kitten and Rosie Rabbit. Print at home, school or nursery.', image: '/img/colouring/00-cover.jpg', body: `
 <section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Free colouring pages']])}<p class="eyebrow">Knightlight Kids · Free to print</p><h1>Free colouring pages</h1><p class="lead">Twelve printable pages starring Pip the hedgehog, Bo the elephant, Biscuit the kitten and Rosie Rabbit from our picture books. Big, bold outlines for ages 3 to 6. Print as many as you like at home, school or nursery.</p>
+<div class="btns"><a class="btn btn-lg" href="#get">Get all 12 pages free</a></div></div></section>
+${gallery}
+<section class="band" id="get"><div class="wrap narrow center">${getForm}</div></section>
+<section class="wrap narrow sec prose"><h2>Printing tips</h2><p>The pages are A4 and also print fine on US Letter. Choose "fit to page" if your printer trims the edges. Thick card or 120gsm paper works best with felt tips and paint.</p><p>These pages are free for personal, school and nursery use. Please don't sell them or upload them elsewhere – link to this page instead so others can find them.</p></section>` });
+  emit('/colouring/get-ffa10b3d8c/', { noindex: true, title: 'Your free colouring pages · Knightlight Kids', desc: 'Download your free Knightlight Kids colouring pages.', image: '/img/colouring/00-cover.jpg', body: `
+<section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Free colouring pages', '/colouring/'], ['Your downloads']])}<p class="eyebrow">You're on the list</p><h1>Your colouring pages are ready</h1><p class="lead">Thanks for confirming. Download the whole book or just your favourite character below, then print as many copies as you like.</p>
 <div class="btns">${dl('Knightlight-Kids-Colouring-Book-12-pages.pdf', 'Download all 12 pages (PDF)', 'btn btn-lg')}</div></div></section>
 ${SETS.map(([k, name, short]) => `<section class="wrap sec"><div class="sec-head"><h2>${esc(name)}</h2>${dl(`Knightlight-Kids-Colouring-${short}.pdf`, `Download the ${esc(short)} pages (PDF)`)}</div>
-<div class="cgrid">${CP.filter(p => p[2] === k).map(([f, t]) => `<figure class="cpage"><a href="/img/colouring/${f}.jpg" target="_blank" rel="noopener"><img src="/img/colouring/${f}.jpg" alt="${esc(t)} colouring page" loading="lazy" width="600" height="849"></a><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`).join('')}
-<section class="wrap narrow sec prose"><h2>Printing tips</h2><p>The pages are A4 and also print fine on US Letter. Choose "fit to page" if your printer trims the edges. Thick card or 120gsm paper works best with felt tips and paint.</p><p>These pages are free for personal, school and nursery use. Please don't sell them or upload them elsewhere – link to this page instead so others can find them.</p></section>
-<section class="band" id="get"><div class="wrap narrow center">${signup({ heading: 'Get new colouring pages first', text: 'We add new pages for each picture book and the seasons, such as Christmas and Easter. We\'ll email you when they\'re ready – no spam.', genre: 'kids-colouring' })}</div></section>` }); }
+<div class="cgrid">${CP.filter(p => p[2] === k).map(([f, t]) => `<figure class="cpage"><img src="/img/colouring/${f}.jpg" alt="${esc(t)} colouring page" loading="lazy" width="600" height="849"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`).join('')}
+<section class="wrap narrow sec prose"><p>Bookmark this page if you'd like to print more later. Problems downloading? <a href="/contact/">Get in touch</a> and we'll email the PDFs to you.</p></section>` }); }
 
 // FREE STORY DOWNLOAD PAGES (Kit's confirmation email sends new readers here)
 for (const s of stories.filter(s => s.files && s.download_page)) { const ser = seriesBy[s.series]; const nb = books.find(b => b.slug === s.next_book);
