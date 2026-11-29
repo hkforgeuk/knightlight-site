@@ -9,7 +9,10 @@
   "download_page": "/free-stories/the-hired-man/",
   "files": {
     "epub": "/downloads/the-hired-man.epub",
-    "pdf": "/downloads/the-hired-man.pdf"
+    "pdf": "/downloads/the-hired-man.pdf",
+    "extra": "/downloads/the-whitaker-ranch-ledger.pdf",
+    "extra_title": "The Whitaker Ranch Ledger",
+    "extra_note": "The Alder Valley map, the Whitaker family, and a few pages from Tom Whitaker's pocket notebooks he never meant anyone to read."
   },
   "next_book": "where-the-river-runs"
 }

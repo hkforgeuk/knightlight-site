@@ -9,7 +9,10 @@
   "download_page": "/free-stories/interference/",
   "files": {
     "epub": "/downloads/interference.epub",
-    "pdf": "/downloads/interference.pdf"
+    "pdf": "/downloads/interference.pdf",
+    "extra": "/downloads/the-meridian-crew-file.pdf",
+    "extra_title": "The Meridian Crew File",
+    "extra_note": "Classified TSA dossiers on all six crew of the Meridian, plus GAVIN and a schematic of the ship. Spoiler-free."
   },
   "next_book": "rounding-error"
 }
