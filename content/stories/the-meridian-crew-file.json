@@ -6,11 +6,11 @@
   "signup_url": "https://knightlight-books.kit.com/b7025dabbd",
   "cover": "/img/covers/interference-front.webp",
   "order": 1,
-  "download_page": "/free-stories/interference/",
+  "download_page": "/free-stories/interference-da8de3ee2d/",
   "files": {
-    "epub": "/downloads/interference.epub",
-    "pdf": "/downloads/interference.pdf",
-    "extra": "/downloads/the-meridian-crew-file.pdf",
+    "epub": "/dl/684815d596/interference.epub",
+    "pdf": "/dl/684815d596/interference.pdf",
+    "extra": "/dl/684815d596/the-meridian-crew-file.pdf",
     "extra_title": "The Meridian Crew File",
     "extra_note": "Classified TSA dossiers on all six crew of the Meridian, plus GAVIN and a schematic of the ship. Spoiler-free."
   },
