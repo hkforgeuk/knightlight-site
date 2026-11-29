@@ -19,12 +19,14 @@
     "hkforge": "https://hkforge.co.uk"
   },
   "kit_forms": {
-    "reading_list": "",
+    "reading_list": "10260645",
     "fiction": "10213787",
     "sci-fi": "10213768",
-    "fantasy": "",
-    "manga": "",
-    "kids": ""
+    "fantasy": "10260645",
+    "manga": "10260645",
+    "kids": "10260637",
+    "kids-colouring": "10260637",
+    "free-stories": "10260645"
   },
   "hkforge_strip": "Handmade 3D-printed bookends, bookmarks and reading lamps from our sister workshop in Buckinghamshire."
 }
