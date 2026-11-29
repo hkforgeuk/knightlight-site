@@ -134,7 +134,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 const urls = [];
 const emit = (url, opts) => { write(url.endsWith('/') ? url + 'index.html' : url, page({ url, ...opts })); if (!opts.noindex) urls.push(url); };
-for (const d of ['assets', 'img', 'admin']) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
+for (const d of ['assets', 'img', 'admin', 'downloads']) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
 
 const publicBooks = books.filter(b => !isAdult(b));
 const featured = books.find(b => b.slug === S.featured_book) || books.find(b => b.featured && b.status === 'available');
@@ -251,6 +251,18 @@ emit('/free-stories/', { title: 'Free short stories · Knightlight Books', desc:
 <section class="ghero"><div class="wrap">${crumbs([['Home', '/'], ['Free short stories']])}<p class="eyebrow">Free short stories</p><h1>Step into our worlds, free</h1><p class="lead">Prequel stories set in our series, sent straight to your inbox. New ones are added as they're released.</p></div></section>
 <section class="wrap sec"><div class="stories">${stories.map(storyCard).join('')}</div></section>
 <section class="band" id="get"><div class="wrap narrow center">${signup({ heading: 'Get new free stories as they\'re released', text: 'We\'ll email you each new free short story the day it comes out.', genre: 'free-stories' })}</div></section>` });
+
+// FREE STORY DOWNLOAD PAGES (Kit's confirmation email sends new readers here)
+for (const s of stories.filter(s => s.files && s.download_page)) { const ser = seriesBy[s.series]; const nb = books.find(b => b.slug === s.next_book);
+  const f = s.files;
+  emit(s.download_page, { noindex: true, title: `${s.title}: your free story · Knightlight Books`, desc: s.hook, image: s.cover, body: `
+<section class="ghero"><div class="wrap narrow">${crumbs([['Home', '/'], ['Free short stories', '/free-stories/'], [s.title]])}<p class="eyebrow">You're on the list</p><h1>${esc(s.title)} is yours</h1><p class="lead">Thanks for confirming. Download your free story below, in whichever format suits your device.</p></div></section>
+<section class="wrap narrow sec"><div class="story"><img src="${esc(s.cover)}" alt="${esc(s.title)} cover" loading="lazy"><div><p class="muted small">${esc(ser?.title || '')}</p><h2 class="h3">Download ${esc(s.title)}</h2>
+<div class="btns">${f.epub ? `<a class="btn" href="${esc(f.epub)}" download data-buy="free-story-epub">Download the ePub</a>` : ''}${f.pdf ? `<a class="btn-o" href="${esc(f.pdf)}" download data-buy="free-story-pdf">Download the PDF</a>` : ''}</div>
+<p class="small muted">ePub: Kobo, Apple Books, Google Play Books and most e-readers. Kindle: send the ePub with Amazon's <a href="https://www.amazon.co.uk/sendtokindle" rel="noopener">Send to Kindle</a>. PDF: any phone, tablet or computer.</p>
+<p class="small muted">Problems downloading? <a href="/contact/">Get in touch</a> and we'll email it to you.</p></div></div></section>
+${nb ? `<section class="band"><div class="wrap narrow center"><p class="eyebrow">What happens next</p><h2>${esc(nb.title)}</h2>${nb.tagline ? `<p class="lead">${esc(nb.tagline)}</p>` : ''}<div class="btns" style="justify-content:center"><a class="btn" href="/books/${nb.slug}/">${nb.status === 'available' ? 'Get the book' : 'See the book'}</a></div></div></section>` : ''}` });
+}
 
 // TEXT PAGES
 const textPage = (slug, extra = '') => { const p = pages[slug]; if (!p) return;
