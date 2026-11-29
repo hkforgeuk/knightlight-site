@@ -42,3 +42,18 @@
   for = "/dl/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/colouring/get-ffa10b3d8c/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/free-stories/interference-da8de3ee2d/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/free-stories/the-hired-man-684815d596/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
