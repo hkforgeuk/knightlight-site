@@ -57,3 +57,8 @@
   for = "/free-stories/the-hired-man-684815d596/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/img/pins/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
