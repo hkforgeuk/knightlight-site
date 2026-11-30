@@ -138,6 +138,8 @@ const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.
 const urls = [];
 const emit = (url, opts) => { write(url.endsWith('/') ? url + 'index.html' : url, page({ url, ...opts })); if (!opts.noindex) urls.push(url); };
 for (const d of ['assets', 'img', 'admin', 'downloads']) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
+// Pinterest pin images uploaded to the repo root → /img/pins/
+for (const f of fs.readdirSync(ROOT).filter(f => /^pin-.*\.(jpe?g|png)$/i.test(f))) { fs.mkdirSync(path.join(OUT, 'img/pins'), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(OUT, 'img/pins', f)); }
 
 const publicBooks = books.filter(b => !isAdult(b));
 const featured = books.find(b => b.slug === S.featured_book) || books.find(b => b.featured && b.status === 'available');
