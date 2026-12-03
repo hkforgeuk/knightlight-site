@@ -32,6 +32,13 @@
   status = 200
   force = true
 
+# Old public colouring-page links (still known to Google) go to the sign-up page.
+[[redirects]]
+  from = "/downloads/colouring/*"
+  to = "/colouring/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/downloads/*"
   to = "/404.html"
