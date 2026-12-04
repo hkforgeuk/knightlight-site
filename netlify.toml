@@ -65,6 +65,10 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# Paid e-book files: bundled into the shop function only (netlify/functions/shop.mjs), never published with the site
+[functions]
+  included_files = ["content/books/*.json", "private/books/*"]
+
 [[headers]]
   for = "/img/pins/*"
   [headers.values]
