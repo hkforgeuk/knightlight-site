@@ -84,7 +84,7 @@ const buyBox = b => {
     out.push(`<p class="muted small">${b.stripe ? 'Secure checkout by Stripe, then download straight away.' : 'Secure checkout by Payhip.'} Reads on Kindle (via Send to Kindle), Kobo, Apple Books, Google Play Books and most e-readers.</p>`);
     if (stores.length) out.push(`<div class="also"><p class="eyebrow-s">Also available at</p><div class="chips">${stores.map(([n, u]) => `<a class="chip" data-buy="${n.toLowerCase().split(' ')[0]}" href="${esc(u)}" rel="noopener">${n}</a>`).join('')}</div></div>`);
   } else {
-    out.push(`<div class="price"><b>${STATUS[b.status]}</b><span>${b.kdp ? 'Coming to Amazon Kindle' : esc(b.format || 'ePub')}</span></div>`);
+    out.push(`<div class="price"><b>${STATUS[b.status]}</b><span>${b.kdp ? (/paperback/i.test(b.format || '') ? 'Coming to Amazon in paperback' : 'Coming to Amazon Kindle') : esc(b.format || 'ePub')}</span></div>`);
     out.push(signup({ heading: 'Get notified on release day', text: '', book: b, compact: true }));
   }
   return `<div class="buybox">${out.join('\n')}</div>`;
