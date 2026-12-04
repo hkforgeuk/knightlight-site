@@ -82,6 +82,8 @@ const buyBox = b => {
     out.push(`<div class="price"><b>${money(b.price)}</b><span>${esc(b.format || 'ePub')} · instant download</span></div>`);
     out.push(b.stripe ? `<a class="btn btn-lg" data-buy="stripe" href="/api/buy/${esc(b.slug)}" rel="nofollow">Buy the ePub direct</a>` : `<a class="btn btn-lg" data-buy="payhip" href="${esc(b.payhip_url || S.links.payhip)}" rel="noopener">Buy the ePub direct</a>`);
     out.push(`<p class="muted small">${b.stripe ? 'Secure checkout by Stripe, then download straight away.' : 'Secure checkout by Payhip.'} Reads on Kindle (via Send to Kindle), Kobo, Apple Books, Google Play Books and most e-readers.</p>`);
+    if (b.paperback_url) out.push(`<p class="muted small">Prefer print? <a data-buy="amazon" href="${esc(b.paperback_url)}" rel="noopener">Buy the paperback on Amazon</a></p>`);
+    else if (b.paperback === 'coming_soon') out.push(`<p class="muted small"><b>Paperback:</b> coming soon to Amazon.</p>`);
     if (stores.length) out.push(`<div class="also"><p class="eyebrow-s">Also available at</p><div class="chips">${stores.map(([n, u]) => `<a class="chip" data-buy="${n.toLowerCase().split(' ')[0]}" href="${esc(u)}" rel="noopener">${n}</a>`).join('')}</div></div>`);
   } else {
     out.push(`<div class="price"><b>${STATUS[b.status]}</b><span>${b.kdp ? (/paperback/i.test(b.format || '') ? 'Coming to Amazon in paperback' : 'Coming to Amazon Kindle') : esc(b.format || 'ePub')}</span></div>`);
