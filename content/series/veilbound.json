@@ -3,9 +3,10 @@
   "title": "Veilbound",
   "genre": "manga",
   "subgenre": "fantasy-adventure",
-  "author": "Hallam Knight",
-  "status": "in_development",
+  "author": "H. Knight",
+  "status": "ongoing",
   "planned_books": 6,
   "order": 1,
-  "description": "A manga-style fantasy adventure for ages 10–16 about the Veilbound and the creatures they're bonded to."
+  "description": "A manga-style fantasy adventure for ages 10–16 about the Veilbound and the creatures they're bonded to.",
+  "banner": "/img/covers/veilbound-the-first-crossing-back.jpg"
 }

@@ -3,23 +3,42 @@
   "title": "The First Crossing",
   "series": "veilbound",
   "number": 1,
-  "status": "in_progress",
-  "author": "Hallam Knight",
-  "cover_front": "",
-  "cover_back": "",
-  "tagline": "",
-  "blurb": "",
-  "price": 0,
+  "status": "available",
+  "author": "H. Knight",
+  "cover_front": "/img/covers/veilbound-the-first-crossing-front.jpg",
+  "cover_back": "/img/covers/veilbound-the-first-crossing-back.jpg",
+  "tagline": "Some doors open for anyone. This one has been waiting for her.",
+  "blurb": "Rowan Ashby has been seeing something that isn't there.\n\nA flicker at the edge of her eye. A shape in the fog on the canal towpath. Something small and fox-like, with ears far too long, watching her from the ruined platform of Ashby Lane Halt.\n\nNobody else can see it. Then one night it saves her life.\n\nIts name is Scrap. It comes from the Veil, the hidden world alongside our own, and the stone it leaves glowing in Rowan's hand is a Linkstone, the bond between a human and their Veilborn partner. But Rowan's Linkstone matches no record ever made.\n\nWith her best friend Priya, a mysterious new girl with a shadow-creature of her own, and an old caretaker who knows more than he says, Rowan follows the clues to a sealed Archive beneath the woods. And the Severance, who want every Veilpoint closed for good, have just found out about her.",
+  "price": 3.99,
   "format": "ePub (illustrated)",
-  "pages": "",
+  "pages": "250",
   "language": "English (UK)",
   "age": "10–16",
-  "published": "",
+  "published": "2026",
   "kdp": false,
   "payhip_url": "",
   "kobo_url": "",
   "google_url": "",
   "amazon_url": "",
   "sample_url": "",
-  "featured": false
+  "featured": false,
+  "stripe": true,
+  "epub_file": "veilbound-the-first-crossing.epub",
+  "paperback": "coming_soon",
+  "extras_title": "Meet the Veilbound",
+  "extras_intro": "Full-colour character art from Book One. More of the cast is on the way.",
+  "extras": [
+    {
+      "src": "/img/extras/veilbound-scrap.jpg",
+      "caption": "Meet Scrap: Small. Scruffy. Absolutely not ordinary."
+    },
+    {
+      "src": "/img/extras/veilbound-rowan-scrap.jpg",
+      "caption": "Rowan & Scrap: Some bonds are written before you're born."
+    },
+    {
+      "src": "/img/extras/veilbound-priya.jpg",
+      "caption": "Meet Priya: If it's weird, she'll build a detector for it."
+    }
+  ]
 }
