@@ -73,3 +73,34 @@
   for = "/img/pins/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+
+# Short links for social posts (exact book, no mix-ups with same-titled books on Amazon)
+[[redirects]]
+  from = "/roundingerror"
+  to = "https://www.amazon.co.uk/dp/B0HTVRQHSL"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/pip"
+  to = "https://www.amazon.co.uk/dp/B0HTK9VSW8"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/notguilty"
+  to = "/books/not-guilty/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/therecord"
+  to = "/books/the-record/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/river"
+  to = "/books/where-the-river-runs/"
+  status = 301
+  force = true
