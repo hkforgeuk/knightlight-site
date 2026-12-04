@@ -80,8 +80,8 @@ const buyBox = b => {
     out.push(b.amazon_url ? `<a class="btn btn-lg" data-buy="amazon" href="${esc(b.amazon_url)}" rel="noopener">Buy on Amazon</a>` : `<span class="btn btn-lg disabled">Coming soon to Amazon</span>`);
   } else if (b.status === 'available') {
     out.push(`<div class="price"><b>${money(b.price)}</b><span>${esc(b.format || 'ePub')} · instant download</span></div>`);
-    out.push(`<a class="btn btn-lg" data-buy="payhip" href="${esc(b.payhip_url || S.links.payhip)}" rel="noopener">Buy the ePub direct</a>`);
-    out.push(`<p class="muted small">Secure checkout by Payhip. Reads on Kindle (via Send to Kindle), Kobo, Apple Books, Google Play Books and most e-readers.</p>`);
+    out.push(b.stripe ? `<a class="btn btn-lg" data-buy="stripe" href="/api/buy/${esc(b.slug)}" rel="nofollow">Buy the ePub direct</a>` : `<a class="btn btn-lg" data-buy="payhip" href="${esc(b.payhip_url || S.links.payhip)}" rel="noopener">Buy the ePub direct</a>`);
+    out.push(`<p class="muted small">${b.stripe ? 'Secure checkout by Stripe, then download straight away.' : 'Secure checkout by Payhip.'} Reads on Kindle (via Send to Kindle), Kobo, Apple Books, Google Play Books and most e-readers.</p>`);
     if (stores.length) out.push(`<div class="also"><p class="eyebrow-s">Also available at</p><div class="chips">${stores.map(([n, u]) => `<a class="chip" data-buy="${n.toLowerCase().split(' ')[0]}" href="${esc(u)}" rel="noopener">${n}</a>`).join('')}</div></div>`);
   } else {
     out.push(`<div class="price"><b>${STATUS[b.status]}</b><span>${b.kdp ? 'Coming to Amazon Kindle' : esc(b.format || 'ePub')}</span></div>`);
@@ -106,7 +106,7 @@ const foot = () => `<footer class="site"><div class="wrap cols">
 <div><b>Books</b><a href="/books/">All books</a>${genres.map(g => `<a href="/genres/${g.slug}/">${esc(g.name)}</a>`).join('')}<a href="/free-stories/">Free short stories</a><a href="/colouring/">Free colouring pages</a></div>
 <div><b>Help</b><a href="/about/">About us</a><a href="/faq/">FAQs</a><a href="/contact/">Contact</a><a href="/legal/">Legal</a></div>
 <div><b>Follow</b>${S.links.instagram ? `<a href="${esc(S.links.instagram)}" rel="noopener">Instagram</a>` : ''}${Object.entries(IG).map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${esc(n.replace('Knightlight ', ''))} on Instagram</a>`).join('')}${S.links.linktree ? `<a href="${esc(S.links.linktree)}" rel="noopener">Linktree</a>` : ''}</div>
-<div><b>Also on</b>${S.links.payhip ? `<a href="${esc(S.links.payhip)}" rel="noopener">Payhip store</a>` : ''}${S.links.kobo ? `<a href="${esc(S.links.kobo)}" rel="noopener">Kobo</a>` : ''}${S.links.google_play ? `<a href="${esc(S.links.google_play)}" rel="noopener">Google Play Books</a>` : ''}${S.links.amazon ? `<a href="${esc(S.links.amazon)}" rel="noopener">Amazon</a>` : ''}${S.links.hkforge ? `<a href="${esc(S.links.hkforge)}" rel="noopener">HK Forge (3D prints)</a>` : ''}</div>
+<div><b>Also on</b>${S.links.kobo ? `<a href="${esc(S.links.kobo)}" rel="noopener">Kobo</a>` : ''}${S.links.google_play ? `<a href="${esc(S.links.google_play)}" rel="noopener">Google Play Books</a>` : ''}${S.links.amazon ? `<a href="${esc(S.links.amazon)}" rel="noopener">Amazon</a>` : ''}${S.links.hkforge ? `<a href="${esc(S.links.hkforge)}" rel="noopener">HK Forge (3D prints)</a>` : ''}</div>
 </div><div class="wrap legal"><span>© ${new Date().getFullYear()} Knightlight Books, a trading name of ${esc(S.legal_name)} (sole trader), United Kingdom.</span><span><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a></span></div></footer>`;
 
 const ageGate = () => `<div class="agegate" id="agegate" hidden><div role="dialog" aria-modal="true" aria-labelledby="agetitle" class="agebox">
@@ -159,7 +159,7 @@ ${featured ? `<section class="wrap sec"><p class="eyebrow">New release</p><div c
 <a class="lc lc-big lit" href="/books/${featured.slug}/">${lamp}${coverImg(featured)}</a>
 <div><p class="muted">${esc(bookSeries(featured)?.title || '')} · Book ${ord(featured.number)}</p><h2 class="h1">${esc(featured.title)}</h2><p class="gold">${esc(featured.author)}</p>
 ${featured.tagline ? `<p class="tagline">${esc(featured.tagline)}</p>` : ''}<p class="muted">${esc((featured.blurb || '').split('\n\n')[0])}</p>
-<div class="btns"><a class="btn btn-lg" data-buy="payhip" href="${esc(featured.payhip_url || S.links.payhip)}" rel="noopener">Buy ePub · ${money(featured.price)}</a><a href="/books/${featured.slug}/">Read more →</a></div></div></div></section>` : ''}
+<div class="btns"><a class="btn btn-lg" data-buy="${featured.stripe ? 'stripe' : 'payhip'}" href="${featured.stripe ? `/api/buy/${esc(featured.slug)}` : esc(featured.payhip_url || S.links.payhip)}" rel="${featured.stripe ? 'nofollow' : 'noopener'}">Buy ePub · ${money(featured.price)}</a><a href="/books/${featured.slug}/">Read more →</a></div></div></div></section>` : ''}
 <section class="wrap sec"><div class="sec-h"><h2>Explore by genre</h2><a href="/genres/">All genres →</a></div><div class="tiles">
 ${genres.map(g => { const gb = books.filter(b => bookSeries(b)?.genre === g.slug && !isAdult(b)); const live = gb.filter(b => b.status === 'available').length; const covers = gb.filter(b => b.cover_front).slice(0, 3);
   return `<a class="tile" href="/genres/${g.slug}/"><span class="tile-covers">${covers.map(b => `<img src="${esc(b.cover_front)}" alt="" loading="lazy">`).join('')}</span><span class="tile-name">${esc(g.name)}</span><span class="muted small">${esc(g.subgenres.map(s => s.name.replace(/ \(.*\)/, '')).join(' · ') || g.tagline)}</span><span class="gold small">${live ? `${live} out now` : gb.length ? `${gb.length} coming soon` : 'Coming soon'}</span></a>`; }).join('')}
